@@ -49,3 +49,39 @@
 
 > **TASK-003 STATUS UPDATE:** Complete -- Diagram 5 rewritten (NCR CounterPoint removed from SupplyMaster workflow scope; Shopify order is the base record; NCR CP noted as separate in-store workflow after SupplyMaster completes). Dollar signs restored in Diagram 6 (cost=.00, price=.50,  one-time). File is 689 lines. Permanent fix used: temp file + backtick-escaped dollar signs in PowerShell here-string.
 
+
+### TASK-004 -- Build CB->SM->SA Automation Operating Package
+- **Date:** 2026-07-05
+- **Status:** Complete
+- **Prompt (verbatim):** tell me the best way to collaborate with this platform, within the context of this project, in order to fully automate the importing of product from supplier Cutter & Buck (CB) to Shopify Admin (SA) utilizing the app SupplyMaster (SM).
+- **Target File(s):**
+  - SupplyMaster Docs/CB-to-SA Automation Master Spec (SupplyMaster).md
+  - SupplyMaster Docs/CB-to-SA One-Session Execution Checklist.md
+  - SupplyMaster Docs/CB-to-SA Weekly Copilot Prompt Pack.md
+- **Plan:**
+  1) Consolidate project constraints and current-state findings from existing docs.
+  2) Produce master automation spec (architecture, mapping baseline, sync settings, rollout gates, QA and incident controls).
+  3) Produce one-session execution checklist for implementation.
+  4) Produce reusable weekly Copilot prompt pack for monitoring and continuous operations.
+
+> **TASK-004 STATUS UPDATE:** Complete -- all three operating documents created and saved in SupplyMaster Docs. Repository memory updated with canonical docs and non-negotiables (pre-decorated SKUs only, hidden-before-QA, no SKU modifiers).
+
+> **NEXT SESSION START POINT:** Begin with side-by-side comparison of the two product export CSVs (CB->SM->SA test import export vs SA live catalog export for same product set) to generate field-level deltas and exact Match Fields adjustments before any production run.
+
+
+### TASK-005 -- PromoStandards Knowledge Consolidation + Ops Artifacts
+- **Date:** 2026-07-11
+- **Status:** Complete
+- **Prompt (verbatim):** that it for this session. archive all that we've learned tonight.
+- **Target File(s):**
+  - Observations/SM-Test-Session-2026-07-09-Findings.md
+  - SupplyMaster Docs/PromoStandards-PO-Field-Map.md
+  - SupplyMaster Docs/PromoStandards-Order-Troubleshooting-Checklist.md
+  - Observations/SM-Session-Archive-2026-07-11.md
+- **Plan:**
+  1) Consolidate PO payload understanding (SOAP/WSDL/XSD, field provenance, validation lifecycle).
+  2) Translate core failure risks into plain-language troubleshooting steps.
+  3) Produce reusable one-page field map and full troubleshooting checklist with 5-minute triage.
+  4) Archive session outcomes and carry-forward truths for next-session handoff.
+
+> **TASK-005 STATUS UPDATE:** Complete -- session learnings archived; SM Test 3 revised to FAILED after refresh-triggered status change; one-page PO field map and operational troubleshooting checklist created; 5-minute triage block added for rapid diagnosis.

@@ -20,19 +20,18 @@
         "editor.wordWrap": "on"
     },
 
-    // Open markdown files using the built-in Markdown preview by default
+    // Open markdown files using Markdown Preview Enhanced by default
     "workbench.editorAssociations": {
-        "0": {
-            "viewType": "vscode.markdown.preview.editor",
-            "filenamePattern": "**/*.md"
-        },
-        "1": {
-            "viewType": "markdown.preview",
-            "filenamePattern": "**/*.md"
-        },
-        "*.copilotmd": "vscode.markdown.preview.editor",
-        "*.md": "markdown-preview-enhanced"
+        "*.md": "markdown-preview-enhanced",
+        "*.copilotmd": "vscode.markdown.preview.editor"
     },
+
+    // Auto-open MPE preview when editing markdown files
+    "markdown-preview-enhanced.automaticallyShowPreviewOfMarkdownBeingEdited": true,
+
+    // Explorer sort: newest modified files first
+    "explorer.sortOrder": "modified",
+    "explorer.sortOrderReverse": false,
 
     "markdown.validate.enabled": true
 }

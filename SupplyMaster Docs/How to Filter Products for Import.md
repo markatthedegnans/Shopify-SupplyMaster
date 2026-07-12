@@ -80,6 +80,44 @@ For example, to import only Gildan t-shirts: set the first filter to Brand Name 
 
 Each text filter has a **Match Case** checkbox. When enabled, the filter comparison is case-sensitive (e.g., "black" would not match "Black"). Leave it unchecked for case-insensitive matching, which is the default.
 
+For decorated product ID suffix filtering (like `-35492`), leave **Match Case** unchecked unless your supplier data requires strict case sensitivity.
+
+---
+
+## Decorated Product Filter Pattern (`-35492`)
+
+If your decorated catalog uses supplier product IDs with a `-35492` suffix, use this as your canonical product filter pattern.
+
+Recommended one-product validation first:
+
+1. Add a **Product Filter**.
+2. Field: **Supplier Product Id** (or the supplier field that carries the decorated suffix).
+3. Condition: **Equal To Any**.
+4. Value: `MQK00120-35492`.
+5. Save filters and confirm only one product appears in the preview list.
+
+After validation, scale to all decorated products:
+
+- Field: supplier product ID/style field with suffix
+- Condition: **Contains**
+- Value: `-35492`
+
+If **Supplier Product Id** is not available, use one of these fallback patterns on the supplier field that carries the decorated suffix:
+
+- Style Number - **Equal To Any** - MQK00120-35492
+- Style Number - **Contains** - 35492
+- SKU/Product ID field - **Contains** - -35492
+
+After one-product validation passes, scale to all decorated products with:
+
+- Field: supplier product ID/style field with suffix
+- Condition: **Contains**
+- Value: `-35492`
+
+Leave **Match Case** unchecked unless supplier data requires strict case sensitivity.
+
+Why this works: decorated image file names commonly carry the same `35492` token, helping keep product records and decorated imagery aligned.
+
 ---
 
 ## Real-World Filter Examples
@@ -99,6 +137,16 @@ To import a curated list of specific styles:
 - Style Number — **Equal To Any** — 64000, 5000, PTS30, PTS20, 112P
 
 Enter all style numbers separated by commas in a single filter. This is more efficient than adding separate filters for each style.
+
+To import only decorated products that use the `-35492` suffix:
+
+- Supplier Product Id (or Style Number) — **Contains** — -35492
+
+To run a one-product decorated test import before scaling:
+
+- Supplier Product Id (or Style Number) — **Equal To Any** — MQK00120-35492
+
+This one-product test first pattern helps verify variant structure, images, and pricing output before broad import.
 
 To skip extended sizes from your import, add a variant filter:
 
@@ -138,7 +186,7 @@ If you're not sure which filter conditions to use, the **AI Filter Generator** c
 
 ## Important Tips
 
-- **Start small.** Begin with a filter for just a few products or brands, run an import, and verify the results. Add more products to your filters as needed.
+- **Start with one product when possible.** For decorated workflows, start with a single known suffix product (for example `MQK00120-35492`), verify the Shopify result, then expand to a broader `Contains -35492` filter.
 - **Filters must stay active.** Products must remain in your filter criteria to continue receiving sync updates (inventory, pricing, etc.). If you remove a product from filters, it stays in your Shopify store but will no longer be updated by SupplyMaster.
 - **Deleted products can be re-imported.** If you delete a product from Shopify but it still matches your filters, SupplyMaster will re-create it on the next sync. To prevent this, adjust your filters to exclude the product before deleting it.
 - **Hide zero-inventory products.** If you want products with zero stock to be hidden from your storefront, configure this in Shopify under **Settings** > **Online Store** > **Preferences**. See [Shopify's guide to hiding sold-out products](https://help.shopify.com/en/manual/online-store/themes/customizing-themes/product-pages#hide-sold-out-products).

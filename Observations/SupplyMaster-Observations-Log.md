@@ -111,3 +111,38 @@ Each entry follows this structure:
 - **Type:** Observation
 - **Details:** Package dimension is set to Store default, weight is zero, and Country of origin is blank on the imported products.
 - **Context:** All three are fixable via Match Field modifiers. Weight zero: map variant weight field with modifier "{% if variant.weight == 0 %}0.35{% else %}{{ variant.weight }}{% endif %}" to set a default when supplier reports zero. Country of origin: map variant.countryOfOrigin with modifier "{{ variant.countryOfOrigin | slice: 0, 2 }}" to variant.inventoryItem.countryCodeOfOrigin (2-letter ISO code). These are lower priority than pricing formula and title prefix -- address in Module 5 field mapping pass.
+
+### OBS-011 -- Two C&B B2B Accounts Identified: In-Store vs. Dropship Pre-Decorated SKUs
+- **Date:** 2026-06-22
+- **Category:** Catalog
+- **Type:** Observation
+- **Details:** Current B2B account (#0001007819) provides access to pre-decorated Torrey Pines products ordered for in-store inventory (up to 15 months of history). Ideal SupplyMaster catalog would be limited to pre-decorated products from orders placed in the last 6 months (assuming those SKUs still have available inventory at C&B). Mischelle Reed created a new account (#0001049499) in cbcorporate.com specifically to contain the SupplyMaster pre-decorated SKUs for the new dropship program. Login credentials: mark@tpclubcorp.com / @Pkstg01f#123.
+- **Context:** This directly addresses the Module 4 blocker documented in the Project Overview (Section "NOTE (2026-06-17)"): the test import used standard undecorated catalog SKUs; the full signature style import requires the correct pre-decorated Torrey Pines SKU IDs from the dedicated standing program account. The new account (#0001049499) is the target for SupplyMaster configuration. The 6-month recency filter aligns with the goal of importing only active, in-stock pre-decorated SKUs rather than the full 15-month in-store history. Reference: Project-Overview-SupplyMaster-CutterBuck.md (Module 4, Module 6), OBS-004, OBS-009.
+
+### OBS-012 -- Sample imported product pricing multipliers over wholesale cost
+- **Date:** 2026-07-04
+- **Category:** Pricing
+- **Type:** Observation
+- **Details:** On a sample of 3 imported products, the retail price multiplier over wholesale cost was 1.79, 1.70, and 1.72.
+- **Context:** Average observed multiplier across the sample is 1.74x cost. This is a small sample and should be validated across a larger product set before confirming final pricing behavior.
+
+### OBS-013 -- Imported products lack Shopify product organization fields
+- **Date:** 2026-07-04
+- **Category:** Field Mapping
+- **Type:** Observation
+- **Details:** Imported products from SupplyMaster lack Shopify product organization information: Type, Collections, and Tags.
+- **Context:** Reconfirms the field-mapping gap noted previously (OBS-005). Product Type, Collections, and Tags require explicit Match Field configuration before import/sync if these values should populate automatically.
+
+### OBS-014 -- Imported products do not contain Shopify product Category information
+- **Date:** 2026-07-04
+- **Category:** Field Mapping
+- **Type:** Observation
+- **Details:** SupplyMaster imported products do not contain Shopify product Category information.
+- **Context:** Reconfirms prior category mapping gap (OBS-006). Shopify Category requires explicit mapping from a valid source field (commonly AI_shopifyProductCategoryId when AI+ is enabled) or manual assignment.
+
+### OBS-015 -- Supplier logo image quality varies by garment color and print complexity
+- **Date:** 2026-07-04
+- **Category:** Catalog
+- **Type:** Observation
+- **Details:** Supplier logo image quality is marginally acceptable for products with very dark or very light colors, worse on neutral or medium solid hues, and sometimes unacceptable on products with detailed print designs.
+- **Context:** Visual quality appears inconsistent across color contrast conditions and complex print patterns. This should be treated as a merchandising quality-control risk and reviewed before broad publication.
