@@ -146,3 +146,96 @@ Each entry follows this structure:
 - **Type:** Observation
 - **Details:** Supplier logo image quality is marginally acceptable for products with very dark or very light colors, worse on neutral or medium solid hues, and sometimes unacceptable on products with detailed print designs.
 - **Context:** Visual quality appears inconsistent across color contrast conditions and complex print patterns. This should be treated as a merchandising quality-control risk and reviewed before broad publication.
+### OBS-016 -- Repeat test orders advanced to SUBMITTED after CB-side issue resolution
+- **Date:** 2026-07-23
+- **Category:** Order Sync
+- **Type:** Observation
+- **Details:** As a recap, the initial 3 test orders all failed for reasons investigated but ultimately never fully identified. After sharing with the CB team the underlying data about the products included in the orders, that team reported that they had solved whatever the issue was behind the initial failures. 3 new orders based on the same products has been executed and those orders progressed within SM's Orders page from PENDING, to PROCESSING, to the current status of SUBMITTED.
+- **Context:** This materially changes the working signal from the 2026-07-11 failure review. SupplyMaster's manual order mode documents Pending as the pre-submit app state, and the internal workflow notes the normal downstream lifecycle as PENDING -> SUBMITTED -> CONFIRMED before shipment tracking is returned. The earlier troubleshooting guidance still applies: final status must be treated as lifecycle-based and verified after refresh, not inferred from an initial transient state. Because the same product set now advances to SUBMITTED after Cutter & Buck reported a fix on their side, the prior failures are less consistent with a stable product-mapping defect and more consistent with a supplier-side or transient integration issue that was externally resolved. Root cause remains undocumented until CB provides specifics or these orders progress beyond SUBMITTED to CONFIRMED/shipment.
+
+### OBS-017 -- Current order test set covers single-line, dual-supplier, and mixed-cart routing cases
+- **Date:** 2026-07-23
+- **Category:** Order Sync
+- **Type:** Observation
+- **Details:** the following is being provided for added context about the current order tests:
+
+Supply Master test order #1: 1 PRODUCT test
+Includes: 1 Clique Telemark Jacket
+Unlisted TELEMARK JACKET URL:
+https://shoptorreypines.com/products/torrey-pines-clique-telemark-recycled-stretch-softshell-mens-full-zip-jacket
+
+Supply Master test order #2: 2 PRODUCTS test
+Includes: 1 CB Adapt FZ Jacket, 1 Clique Telemark Jacket
+Unlisted ADAPT FZ JACKET URL:
+https://shoptorreypines.com/products/torrey-pines-cutter-buck-adapt-recycled-soft-knit-stretch-mens-hybrid-full-zip-jacket
+Unlisted TELEMARK JACKET URL:
+https://shoptorreypines.com/products/torrey-pines-clique-telemark-recycled-stretch-softshell-mens-full-zip-jacket
+
+Supply Master test order #3: MIXED PRODUCTS test
+Includes: 1 CB Adapt FZ Jacket, 1 Imperial Headwear IMPX210 navy hat (should not match)
+Unlisted ADAPT FZ JACKET URL:
+https://shoptorreypines.com/products/torrey-pines-cutter-buck-adapt-recycled-soft-knit-stretch-mens-hybrid-full-zip-jacket
+Live IMPX210 GOLF CAP URL:
+https://shoptorreypines.com/collections/golf-caps/products/torrey-pines-adjustable-performance-golf-cap
+- **Context:** This test set now documents three distinct routing cases that align with the existing PromoStandards troubleshooting model: a single-product control case, a multi-line supplier case, and a mixed cart containing a line that should not route through this supplier connection. The troubleshooting checklist explicitly calls for confirming that only supplier items are submitted and that non-supplier lines in mixed carts are excluded from the supplier PO path. SupplyMaster's order-sync documentation also notes that when no products match a supplier connection, that is expected behavior for manual products or items from other suppliers. This makes test order #3 a meaningful control for verifying that the Imperial hat line is ignored while the eligible SupplyMaster-linked item continues through the PO workflow.
+
+### OBS-018 -- Immediate test matrix companion results sheet created for structured execution logging
+- **Date:** 2026-07-23
+- **Category:** Order Sync
+- **Type:** Decision
+- **Details:** Created a dedicated companion artifact to execute immediately after the current test-order batch resolves: `SupplyMaster Docs/PromoStandards-Immediate-Test-Matrix-Results-Sheet.md`. The sheet pre-fills the known product references already used in current testing (Clique Telemark, CB Adapt FZ, and Imperial IMPX210 non-match control), and provides per-control capture fields for A-F (cart composition, SKU, variant, quantity, Shopify order number, initial status, refreshed/final status, error text, and screenshot references).
+- **Context:** This closes an operational gap between strategy and execution. The matrix document defines what to test; the results sheet standardizes how evidence is captured so regressions are diagnosable and support-ready without reconstruction. It also reinforces the standing rule from prior findings that initial order states are provisional and that final status must be verified after refresh.
+### OBS-019 -- CB attributed first hung test batch to old SKUs
+- **Date:** 2026-08-03
+- **Category:** Order Sync
+- **Type:** Observation
+- **Details:** CB's EDI team sent a message saying that the 1st batch of submitted orders was hung up because of "old SKUs". The imported products used in those orders were deleted and we attempted to re-import 3 products to use in a new batch of test orders.
+- **Context:** This aligns with the standing project constraint that production and test ordering must use the current pre-decorated Torrey Pines Cutter & Buck SKU set rather than older or standard undecorated catalog identifiers. The project overview also notes that SKU values are critical to PromoStandards routing and must match C&B's expected format exactly with no modifier applied. When a supplier-side team attributes a hold to old SKUs, treat the affected catalog set as invalid for further order testing until a clean re-import is completed from the correct decorated source set.
+
+### OBS-020 -- Fresh re-import initially failed and CB could not reproduce
+- **Date:** 2026-08-03
+- **Category:** Sync
+- **Type:** Observation
+- **Details:** The importation of fresh products immediately failed. I shared screenshots of the errors with the EDI team but they were unable to replicate them on their installation.
+- **Context:** SupplyMaster import behavior is driven by the supplier connection settings, filters, and Match Fields configuration. The import guidance calls for checking Sync History and current field mappings when an import fails, especially after deleting and recreating test products. A failure that cannot be reproduced by the vendor increases the likelihood that the issue is specific to this supplier configuration or local mapping definitions rather than a global platform outage.
+
+### OBS-021 -- AI Shopify Product Category to Product Type mapping caused import failure
+- **Date:** 2026-08-03
+- **Category:** Field Mapping
+- **Type:** Decision
+- **Details:** I removed all custom field matching entries associated with the product settings and the import process completed successfully. A process of elimination determined which field matching definition was the root cause of the error: Source AI* Shopify Product Category > Shopify Product Type.
+- **Context:** SupplyMaster's Match Fields docs state that mapping rules directly control import writes into Shopify product fields, and mapping changes take effect on the next import or sync. The AI+ field reference distinguishes AI Shopify Product Category from AI Shopify Product Category ID and recommends AI Shopify Product Category ID for Shopify's Category field, while the default AI+ Product Type mapping is AI Base Category. This makes the failing custom mapping structurally suspect and identifies it as a concrete configuration defect to avoid in future imports.
+
+### OBS-022 -- Re-entered working field mappings and clean re-import succeeded
+- **Date:** 2026-08-03
+- **Category:** Field Mapping
+- **Type:** Observation
+- **Details:** I reentered the working field matching definitions and successfully imported the 3 products selected into SA after clearing out the previous test imports.
+- **Context:** This confirms that the broader supplier connection and import pipeline were still functional once the defective Match Fields override was removed. SupplyMaster's mapping behavior applies the active mapping set on each import, so a clean re-import after pruning the bad definition is a valid recovery path for this kind of configuration error.
+
+### OBS-023 -- New three-order batch was detected and submitted by SupplyMaster
+- **Date:** 2026-08-03
+- **Category:** Order Sync
+- **Type:** Observation
+- **Details:** Three new test orders were created in the Shopify live online store. SM detected the imported products within the orders and submitted them.
+- **Context:** This is positive evidence that the re-imported products retained the internal supplier linkage needed for SupplyMaster to recognize eligible line items and initiate the PromoStandards PO flow. It also suggests the prior import failure was separable from the basic order-detection path once the products were recreated under the corrected mapping setup.
+
+### OBS-024 -- Orders remain in SUBMITTED while CB reports nothing received yet
+- **Date:** 2026-08-03
+- **Category:** Order Sync
+- **Type:** Question
+- **Details:** After several days of appearing to be successfully submitted orders, the EDI team reported that "these orders are not showing up on our end yet" and asked that we confirm the orders "went through".
+- **Context:** This extends the existing project lesson that SupplyMaster order status must be treated as lifecycle-based rather than as final proof of delivery. The troubleshooting checklist already requires verifying final state after refresh, capturing the full status timeline, and escalating with exact evidence when the app state and supplier-side receipt do not agree. A prolonged SUBMITTED state without supplier visibility is not sufficient proof that the PO was accepted downstream.
+
+### OBS-025 -- Submitted status evidence and sync history shared with CB, pending reply
+- **Date:** 2026-08-03
+- **Category:** Order Sync
+- **Type:** Observation
+- **Details:** Screenshots of the order status (still showing as "SUBMITTED") and their associated PO details, plus a screenshot of the SM sync history log have been shared with the EDI team. Currently waiting on their response.
+- **Context:** This matches the support-packet standard already defined in the PromoStandards troubleshooting checklist: provide the order status timeline, PO details, exact visible state, and supporting screenshots in one packet. The immediate next operational step is to preserve these artifacts and wait for CB or SupplyMaster to confirm whether the outbound PO was actually accepted, queued, or lost between systems.
+### OBS-026 -- SM Orders page remains SUBMITTED despite confirmed CB processing
+- **Date:** 2026-08-07
+- **Category:** Order Sync
+- **Type:** Question
+- **Details:** the orders status page in SM still shows the test's status as SUBMITTED. Can you confirm that the SM documentation indicates that that the status should have been updated as the test orders were being processed by CB. Are there missing signals from CB that normally would have given SM alerts to update the status of those orders?
+- **Context:** SupplyMaster docs in this workspace say order sync should forward orders and return tracking updates, but they do not clearly document an in-app terminal status taxonomy beyond queued/pending/on-hold in the Orders table. References: Syncing Orders with PromoStandards says tracking is synced back into SupplyMaster, and Supported Suppliers says order sync receives tracking numbers back. The troubleshooting and PO field map indicate status progression depends on status polling and valid status responses (`queryType`, `referenceNumber`, `statusTimeStamp` request; `statusID`, `statusName`, `validTimestamp` response) and that visible state can lag or change after refresh. Given CB has confirmed receipt, invoice generation, confirmations, and shipment emails, a persistent SUBMITTED label in SM likely indicates delayed or missing downstream status/tracking callback ingestion rather than failed fulfillment.

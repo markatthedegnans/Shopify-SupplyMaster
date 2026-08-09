@@ -85,3 +85,32 @@
   4) Archive session outcomes and carry-forward truths for next-session handoff.
 
 > **TASK-005 STATUS UPDATE:** Complete -- session learnings archived; SM Test 3 revised to FAILED after refresh-triggered status change; one-page PO field map and operational troubleshooting checklist created; 5-minute triage block added for rapid diagnosis.
+
+---
+
+### TASK-006 -- Session Closeout Archive (2026-08-03)
+- **Date:** 2026-08-03
+- **Status:** Complete
+- **Prompt (verbatim):** that's it for this session
+- **Target File(s):**
+  - Observations/SupplyMaster-Observations-Log.md
+  - Observations/SM-Session-Archive-2026-08-03.md
+- **Plan:**
+  1) Log all session observations with indexed OBS entries.
+  2) Consolidate outcomes, root causes, and carry-forward actions in a dated session archive.
+  3) Preserve escalation-ready next steps for CB/SupplyMaster follow-up.
+
+> **TASK-006 STATUS UPDATE:** Complete -- OBS-019 through OBS-025 appended to the observations log; session outcomes archived in SM-Session-Archive-2026-08-03.md with explicit carry-forward actions and escalation posture.
+
+---
+
+### TASK-007 -- Next Session Scope: Executive Workflow Review + Open Issues Report
+- **Date:** 2026-08-07
+- **Status:** Complete
+- **Prompt (verbatim):** that's it for now. next session will be dedicated to producing a comprehensive workflow review encompassing the interactions between SM, SA, and CB suitable for an executive from CB's management team who is sponsoring this work. A separate open issues report to be generated as well.
+- **Target File(s):**
+  - Observations/AI-Task-Log.md
+- **Plan:**
+  1) Produce an executive-ready end-to-end workflow review across SupplyMaster (SM), Shopify Admin (SA), and Cutter & Buck (CB).
+  2) Generate a separate open issues report with issue statement, business impact, evidence status, current owner, and next action.
+  3) Align both outputs to sponsor-level readability and decision support.
