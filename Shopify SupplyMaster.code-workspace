@@ -6,6 +6,7 @@
 	],
 	"settings": {
 		"explorer.sortOrder": "modified",
-		"explorer.sortOrderReverse": false
+		"explorer.sortOrderReverse": false,
+		"chat.sessionSync.enabled": true
 	}
 }

@@ -118,6 +118,7 @@ That means the foundation is ready for controlled expansion into a broader hero-
 ## Next Chapter: What Happens Now
 
 Near-term execution focus:
+
 1. Finalize pricing and title mapping logic.
 2. Re-validate test products after mapping updates.
 3. Confirm production pre-decorated SKU set.
