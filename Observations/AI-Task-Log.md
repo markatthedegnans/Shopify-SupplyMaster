@@ -114,3 +114,16 @@
   1) Produce an executive-ready end-to-end workflow review across SupplyMaster (SM), Shopify Admin (SA), and Cutter & Buck (CB).
   2) Generate a separate open issues report with issue statement, business impact, evidence status, current owner, and next action.
   3) Align both outputs to sponsor-level readability and decision support.
+
+---
+
+### TASK-008 -- Next Session Scope: Dual Fulfillment Pricing Review
+- **Date:** 2026-08-11
+- **Status:** Complete
+- **Prompt (verbatim):** thats all for now. commit changes. we'll continue on pricing next session
+- **Target File(s):**
+  - Observations/AI-Task-Log.md
+- **Plan:**
+  1) Evaluate retail pricing risks created by running Indirect Fulfillment and Direct Fulfillment in parallel.
+  2) Define control points for wholesale-to-retail conversion, parity tolerances, and margin protection.
+  3) Use that analysis as the starting point for the next session.
